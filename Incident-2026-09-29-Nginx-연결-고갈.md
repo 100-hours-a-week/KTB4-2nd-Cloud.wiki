@@ -135,6 +135,7 @@ GET https://yeodam-2gether.com/api/trips/map        → 401
 | 연결 한도 | OS 파일 디스크립터 확인 후 `worker_connections` 조정 검토 |
 | 감지 | TCP 연결 급증, 연결 부족 오류 Alarm 추가 |
 | 출처 확인 | Client IP 기록 범위와 보존 기간 결정 |
+| 앞단 보호 | CloudFront 또는 ALB를 도입하는 단계에서 AWS WAF 적용 검토 |
 
 사진 업로드는 정상 요청도 전송이 몇십 초씩 걸립니다. 일반 API와 같은 강한 제한을 걸면 정상 사용자가 막힐 수 있어서, 조회 API와 업로드 API의 제한은 나눠서 정하고 부하 테스트로 확인한 뒤 적용합니다.
 
