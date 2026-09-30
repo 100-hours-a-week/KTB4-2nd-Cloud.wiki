@@ -16,7 +16,7 @@
 
 21시 31분에 Discord로 Alarm이 왔습니다.
 
-![Discord로 전달된 Nginx 5xx Alarm](images/incident-2026-09-29/01-discord-nginx-5xx-alarm.png)
+![Discord로 전달된 Nginx 5xx Alarm](https://github.com/user-attachments/assets/8add2fd4-f63d-402e-9a78-30803fb4b1a8)
 
 Alarm의 `12:26:00`은 UTC 기준 5분 집계 구간의 시작입니다. 21시 26분부터 5분 동안 Nginx 5xx가 41건 쌓여, 구간이 끝난 21시 31분에 알림이 왔습니다.
 
@@ -48,7 +48,7 @@ Nginx 로그를 경로와 상태 코드로 묶어보니 요청 대부분이 인�
 | `GET /api/trips/map` | 500 | `-` | 37 |
 | `GET /api/trips/map` | 499 | `-` | 6 |
 
-![경로와 상태 코드별 요청 수](images/incident-2026-09-29/03-trips-map-status-counts.png)
+![경로와 상태 코드별 요청 수](https://github.com/user-attachments/assets/993a22ed-99c8-460e-9a90-27b3bafc6b20)
 
 대부분은 Backend까지 가서 1ms 만에 401로 끝났습니다. 500으로 끝난 요청은 Upstream 상태가 `-`여서, Backend에 도착하지도 못하고 Nginx에서 끝난 요청이었습니다.
 
@@ -73,7 +73,7 @@ worker_connections are not enough
 | 21:33 | 24,156 |
 | 21:34 | 8,766 |
 
-![연결 부족 오류의 분당 집계](images/incident-2026-09-29/04-worker-connections-errors.png)
+![연결 부족 오류의 분당 집계](https://github.com/user-attachments/assets/c155c7a9-3620-4018-8fe4-d35f9419cc10)
 
 같은 연결에서 오류가 반복 기록되기 때문에, 이 숫자가 요청 수나 사용자 수를 뜻하지는 않습니다.
 
@@ -86,7 +86,7 @@ worker_connections 768;
 
 Worker 두 개의 연결 한도를 합치면 1,536개입니다. 장애 구간의 TCP 연결 약 1,550개와 거의 같고, 연결 부족 오류도 딱 그 구간에만 나왔습니다.
 
-![App CPU와 TCP 연결 수](images/incident-2026-09-29/02-app-cpu-and-tcp-established.png)
+![App CPU와 TCP 연결 수](https://github.com/user-attachments/assets/6cf9e44f-d746-4c0f-a7a7-613283e14f6b)
 
 CPU는 최고 44%로 여유가 있었습니다. Backend가 401을 빠르게 돌려줘도 요청마다 연결은 계속 필요했고, 연결 슬롯이 먼저 바닥났습니다.
 
