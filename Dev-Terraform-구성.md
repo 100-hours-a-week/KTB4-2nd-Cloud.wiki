@@ -41,7 +41,7 @@ terraform {
 
 AWS Provider는 6.x 안에서만 올라가게 하고, 실제 설치된 `6.64.0`은 lock 파일에 남겼습니다.
 
-lock 파일에는 로컬 맥의 `darwin_arm64`와 GitHub Actions의 `linux_amd64` 체크섬을 둘 다 넣었습니다. 나중에 CI에서 Terraform을 실행해도 같은 Provider를 받게 하려는 것입니다.
+lock 파일에는 로컬 맥의 `darwin_arm64`와 GitHub Actions의 `linux_amd64` 체크섬을 둘 다 넣었습니다. CI에서 Terraform을 실행해도 같은 Provider를 받습니다.
 
 <br>
 

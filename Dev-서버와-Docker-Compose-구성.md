@@ -14,7 +14,7 @@ App EC2에는 Nginx와 MySQL을 Host에 직접 설치하고, Frontend와 Backend
 | `bootstrap-app-host.sh` | Swap, Docker, Nginx, MySQL, CloudWatch Agent 설치 |
 | `bootstrap-worker-host.sh` | Swap, Docker 설치 |
 
-디스크 포맷과 패키지 설치를 한 스크립트에 넣지 않았습니다. 패키지 설정만 다시 적용하고 싶을 때 포맷 경로를 다시 지나가지 않게 하려는 것입니다.
+디스크 포맷과 패키지 설치를 한 스크립트에 넣지 않았습니다. 그래서 패키지 설정만 다시 적용할 때는 포맷 경로를 거치지 않습니다.
 
 스크립트는 로컬에서 문법 검사를 한 뒤 base64로 SSM에 넘기고, 서버에서 SHA256이 로컬 값과 같은지 확인한 다음 실행했습니다.
 

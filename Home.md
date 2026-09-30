@@ -14,8 +14,8 @@ flowchart LR
   N --> S3[("S3<br/>원본 사진")]
   N --> W["Worker EC2<br/>AI (작업 시에만 실행)"]
   W --> S3
-  G["GitHub Actions"] -- "OIDC + SSM 배포" --> N
-  G -- "OIDC + SSM 배포" --> W
+  G["GitHub Actions<br/>OIDC + SSM 배포"] --> N
+  G --> W
 ```
 
 | 항목 | 구성 |

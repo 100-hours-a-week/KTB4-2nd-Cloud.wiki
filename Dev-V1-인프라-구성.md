@@ -65,7 +65,7 @@ Worker는 여행 한 건을 처리하는 동안 몇 분씩 CPU를 계속 씁니�
 | 일괄 다운로드 ZIP | S3 `trip-downloads/` | 1일 뒤 자동 삭제 |
 | AI 벡터 | Worker의 Docker Volume | Worker 교체 시 함께 삭제 |
 
-MySQL 데이터 EBS는 인스턴스와 별도 리소스로 만들고 Terraform에서 `prevent_destroy`를 걸었습니다. App EC2를 다시 만들어도 DB 디스크는 그대로 붙일 수 있게 하려는 것입니다.
+MySQL 데이터 EBS는 인스턴스와 별도 리소스로 만들고 Terraform에서 `prevent_destroy`를 걸었습니다. App EC2를 다시 만들어도 DB 디스크는 그대로 다시 붙일 수 있습니다.
 
 S3는 공개 접근을 모두 막고, HTTPS가 아닌 요청은 거부합니다. App Role은 `trip-uploads/`를 읽고 쓰고 지울 수 있고, Worker Role은 읽기만 합니다.
 
