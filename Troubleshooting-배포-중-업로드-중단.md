@@ -44,9 +44,10 @@ connect() failed (111: Connection refused) while connecting to upstream
 ```mermaid
 flowchart LR
   A["신규 업로드 차단"] --> B["진행 중인 업로드<br/>끝날 때까지 대기"]
-  B --> C["AI 작업 확인"]
-  C --> D["FE, BE 교체"]
-  D --> E["Health 확인 후<br/>업로드 허용"]
+  A --> C["Worker 현재 작업<br/>끝날 때까지 대기"]
+  B --> D["App, Worker 교체"]
+  C --> D
+  D --> E["검증 후<br/>업로드 재개"]
 ```
 
 CD 설계에 이미 이 Drain 순서가 있었지만, Backend에 활성 업로드 수를 알려주는 방법이 아직 없어 배포에 연결하지 못한 상태였습니다. Backend 팀과 조회 방식을 정한 뒤 배포 절차에 넣기로 했고, 그전까지는 진행 중인 업로드가 없는 시간을 확인하고 배포합니다.
