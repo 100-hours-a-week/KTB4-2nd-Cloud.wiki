@@ -50,6 +50,7 @@ flowchart LR
 **개발 / 운영**
 
 - [SLI/SLO 기준](Dev-SLI-SLO-기준)
+- [부하 테스트](Dev-부하-테스트)
 
 **장애 기록**
 
