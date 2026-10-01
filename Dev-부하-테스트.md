@@ -18,13 +18,19 @@ V1 운영 구조가 이 두 경험을 예상 부하에서 유지하는지, 실�
 
 ```mermaid
 flowchart LR
-  A["k6 발생기"] --> B["운영 Nginx / App"]
-  B --> C["Backend / 원본 저장"]
-  C --> D["AI Worker / 결과 저장"]
-  D --> E["완료 여행 조회"]
+  U["사용자 브라우저"] <-->|페이지| N["Nginx"]
+  N <-->|페이지| F["FE"]
+  U <-->|업로드 / 조회 API| N
+  K["k6 발생기"] <-->|API 요청 / 응답| N
+  N <-->|/api 요청 / 응답| B["BE"]
+  B <-->|AI 작업 / 결과 Callback| A["AI Worker"]
 ```
 
-업로드는 여행 생성 후 사진을 10장씩 보내고, 마지막 요청에서 AI 처리와 결과 저장을 기다렸다. k6의 요청 결과와 CloudWatch의 Nginx, Backend, Worker 로그를 같은 시간대와 `request_id`, `trip_id`, `job_id`로 맞췄다. 여행 생성과 원본 저장 건수, AI 작업 완료, 조회 성공률과 p95를 경로별로 확인하고 App/Worker 자원과 TCP 연결 수도 함께 봤다. 아래 수치는 Backend 로그 기준 p95와 해당 시험 구간의 관측값이다.
+운영 화면은 Nginx가 FE로 보내지만 `/api`는 BE로 바로 보낸다. 이번 k6는 화면을 거치지 않고 `/api`를 호출했으므로 **FE 렌더링이나 브라우저 체감시간은 측정 범위 밖**이다. 업로드는 여행 생성 후 사진을 10장씩 보내고, 마지막 요청에서 AI 처리와 BE의 결과 저장을 기다렸다.
+
+구간별 실패와 지연을 구분하려고 운영 로그도 맞춰 두었다. Nginx JSON Access Log에는 Route, 상태 코드, 요청 전체시간(`request_time`), FE/BE 응답시간(`upstream_response_time`)과 `request_id`를 남긴다. Nginx가 `X-Request-ID`를 BE에 전달하면, BE가 같은 ID를 로그와 AI 요청에 이어 붙인다. BE는 `trip_creation`, `photo_originals_saved`, `trip_view`를, AI는 작업 실행과 단계별 처리 및 Callback을 이벤트로 기록한다. 두 서비스의 JSON 로그에는 결과, 소요시간, `trip_id`, `job_id`도 담는다. Nginx 로그는 CloudWatch Agent가, BE/AI 컨테이너 로그는 Docker `awslogs`가 CloudWatch로 보낸다.
+
+k6 결과와 이 로그를 연결해 요청 상태뿐 아니라 원본 저장, AI 작업, 최종 여행 생성과 조회 결과를 확인했다. App/Worker 자원과 TCP 연결 수도 함께 봤다. 아래 p95는 Backend 로그 기준이며, 수치는 해당 시험 구간의 관측값이다.
 
 ## 1. Baseline: 정상 상태의 기준값
 
