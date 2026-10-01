@@ -14,7 +14,7 @@ sequenceDiagram
   participant BE as Backend
   participant EC2 as EC2 API
   participant W as Worker EC2
-  participant T as 유휴 종료 타이머
+  participant T as 유휴 종료 타이머 (Worker Host)
 
   FE->>BE: 마지막 사진 Batch 업로드
   BE->>EC2: Worker 상태 조회
