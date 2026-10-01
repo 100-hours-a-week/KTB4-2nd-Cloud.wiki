@@ -82,24 +82,16 @@ IAM Identity Center
 
 ## 서버와 CI의 IAM Role
 
-```mermaid
-flowchart LR
-  subgraph APP["App EC2 Role"]
-    A1["SSM, CloudWatch Agent"]
-    A2["S3 trip-uploads/ 읽기, 쓰기, 삭제"]
-    A3["Worker 조회, 시작"]
-    A4["Parameter Store app, deploy"]
-  end
-  subgraph WK["Worker EC2 Role"]
-    W1["SSM"]
-    W2["S3 trip-uploads/ 읽기"]
-    W3["Parameter Store worker, deploy"]
-  end
-  subgraph GH["GitHub 배포 Role"]
-    G1["지정 App, Worker에 SSM 명령"]
-    G2["Worker 시작, 중지"]
-  end
-```
+| 권한 | App EC2 Role | Worker EC2 Role | GitHub 배포 Role |
+| --- | --- | --- | --- |
+| SSM 접속 | ✅ | ✅ | - |
+| CloudWatch Agent | ✅ | - | - |
+| CloudWatch Logs 쓰기 | `/yeodam/v1/backend` | `/yeodam/v1/ai` | - |
+| S3 `trip-uploads/` | 읽기, 쓰기, 태그, 삭제 | 읽기 | - |
+| S3 `trip-downloads/` | 읽기, 쓰기, 태그 | - | - |
+| Parameter Store | `app`, `deploy` | `worker`, `deploy` | - |
+| Worker EC2 제어 | 조회, 시작 | - | 시작, 중지 |
+| SSM 명령 실행 | - | - | 지정한 App, Worker만 |
 
 같은 버킷을 쓰더라도 App은 사진을 저장하고 지우고, Worker는 처리할 사진을 읽기만 해서 Role과 정책을 나눴습니다. 적용 뒤 IAM Simulation으로 Prefix 밖 접근과 Worker의 쓰기가 거부되는 것을 확인했습니다.
 
