@@ -40,19 +40,17 @@ flowchart LR
 
 ## 문서
 
+**설계**
+
+- [EC2 + Docker Compose 초기 배포 설계](https://github.com/100-hours-a-week/KTB4-2nd-wiki/wiki/EC2---Docker-Compose-초기-배포-설계)
+- [CI 파이프라인 설계](https://github.com/100-hours-a-week/KTB4-2nd-wiki/wiki/CI-파이프라인-설계)
+- [CD 파이프라인 설계](https://github.com/100-hours-a-week/KTB4-2nd-wiki/wiki/CD-파이프라인-설계)
+- [컨테이너 기반 서비스 확장 및 운영 자동화 설계](https://github.com/100-hours-a-week/KTB4-2nd-wiki/wiki/컨테이너-기반-서비스-확장-및-운영-자동화-설계)
+
 **개발 / 운영**
 
-| 문서 | 내용 |
-| --- | --- |
-| [V1 인프라 구성](Dev-V1-인프라-구성) | 서버 구성, 데이터 저장 위치, 요청 경로 |
-| [Terraform 구성](Dev-Terraform-구성) | 버전 고정, Remote State, Plan 확인 기준 |
-| [네트워크와 접근 제어](Dev-네트워크와-접근-제어) | VPC, Security Group, IAM Role 분리 |
-| [서버와 Docker Compose 구성](Dev-서버와-Docker-Compose-구성) | Host 초기 설정, Compose 네트워크와 설정 |
-| [비밀값과 설정 관리](Dev-비밀값과-설정-관리) | Parameter Store 경로 설계와 배포 시 주입 |
-| [배포 파이프라인](Dev-배포-파이프라인) | 이미지 발행부터 운영 배포, 복구까지 |
-| [AI Worker 온디맨드 운영](Dev-AI-Worker-온디맨드-운영) | 필요할 때 켜고 유휴 시 자동 종료 |
-| [모니터링과 알림](Dev-모니터링과-알림) | 로그 수집, Dashboard, Alarm |
-| [SLI/SLO 기준](Dev-SLI-SLO-기준) | 서비스 판단 기준과 목표 |
-| [부하 테스트](Dev-부하-테스트) | 150장 여행 기준 측정 결과 |
+- [SLI/SLO 기준](Dev-SLI-SLO-기준)
 
-**트러블슈팅, 장애 기록**은 오른쪽 사이드바에 있습니다.
+**장애 기록**
+
+- [2026-09-29 Nginx 동시 연결 고갈](Incident-2026-09-29-Nginx-연결-고갈)
