@@ -10,9 +10,9 @@
 
 ```mermaid
 flowchart LR
-  U["사용자"] --> R53["Route 53<br/>yeodam-2gether.com"]
-  R53 --> EIP["Elastic IP"]
-
+  U["사용자"] -. "DNS 조회" .-> R53["Route 53<br/>yeodam-2gether.com"]
+  U -- "HTTPS" --> EIP["Elastic IP"]
+ 
   subgraph APP["App EC2 (t3.medium)"]
     NG["Nginx<br/>80 / 443"]
     FE["Frontend<br/>127.0.0.1:3000"]
@@ -22,15 +22,15 @@ flowchart LR
     NG --> BE
     BE --> DB
   end
-
+ 
   subgraph WK["Worker EC2 (c7i.xlarge)"]
     AI["AI 컨테이너<br/>API, Worker, Qdrant"]
   end
-
+ 
   EIP --> NG
   BE -- "8000<br/>App SG만 허용" --> AI
-  BE --> S3[("S3<br/>원본 사진")]
-  AI --> S3
+  BE -- "원본 저장" --> S3[("S3<br/>원본 사진")]
+  AI -- "원본 조회" --> S3
 ```
 
 인터넷에서 들어올 수 있는 곳은 App의 Nginx 80, 443뿐입니다. Frontend와 Backend는 App 안에서만 열려 있고, Worker의 8000번은 App Security Group에서 온 요청만 받습니다.
