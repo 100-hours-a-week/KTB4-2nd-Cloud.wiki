@@ -19,15 +19,25 @@ V1의 주요 기능이 정상적으로 동작하는지 같은 기준으로 판�
 
 ```mermaid
 flowchart LR
-  U["사용자 요청"] --> N["Nginx<br/>Access Log"]
-  N --> B["Backend<br/>JSON Log"]
-  B --> AI["AI Worker<br/>JSON Log"]
-  H["EC2, Agent Metric"] --> CW
-  N --> CW[("CloudWatch")]
-  B --> CW
-  AI --> CW
-  CW --> D["Dashboard<br/>yeodam-v1-operations"]
-  CW --> Q["Logs Insights<br/>request_id, trip_id, job_id"]
+  subgraph APP["App EC2"]
+    NG["Nginx<br/>Access, Error Log"] --> AG["CloudWatch Agent"]
+    HOST["메모리, 디스크, 프로세스"] --> AG
+    BE["Backend 컨테이너<br/>stdout JSON"]
+  end
+  subgraph WK["Worker EC2"]
+    AI["AI 컨테이너<br/>stdout JSON"]
+  end
+  AWS["EC2 기본 지표<br/>CPU, 네트워크, 상태 검사"]
+ 
+  AG -- "로그" --> CWL[("CloudWatch Logs")]
+  AG -- "지표" --> CWM[("CloudWatch Metrics")]
+  BE -- "awslogs 드라이버" --> CWL
+  AI -- "awslogs 드라이버" --> CWL
+  AWS --> CWM
+ 
+  CWL --> Q["Logs Insights<br/>request_id, trip_id, job_id"]
+  CWL --> D["Dashboard<br/>yeodam-v1-operations"]
+  CWM --> D
 ```
 
 Dashboard `yeodam-v1-operations`에서 요청 현황, Backend와 AI의 결과와 지연시간, 최근 실패와 Host 상태를 한 화면에서 봅니다.
