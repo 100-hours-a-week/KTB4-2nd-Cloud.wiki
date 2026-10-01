@@ -11,19 +11,26 @@ App Host 지표와 Nginx, Backend, AI 로그를 CloudWatch 한 곳에 모으고,
 ```mermaid
 flowchart LR
   subgraph APP["App EC2"]
-    AG["CloudWatch Agent"]
-    NG["Nginx JSON 로그"]
+    NG["Nginx<br/>Access, Error Log"] --> AG["CloudWatch Agent"]
+    HOST["메모리, 디스크, 프로세스"] --> AG
     BE["Backend 컨테이너<br/>stdout JSON"]
   end
   subgraph WK["Worker EC2"]
     AI["AI 컨테이너<br/>stdout JSON"]
   end
-  AG -- "Host 지표" --> CW[("CloudWatch")]
-  NG -- "Agent가 수집" --> CW
-  BE -- "awslogs 드라이버" --> CW
-  AI -- "awslogs 드라이버" --> CW
-  CW --> D["Dashboard<br/>yeodam-v1-operations"]
-  CW --> A["Alarm"] --> SNS["SNS"] --> L["Lambda"] --> DC["Discord"]
+  EC2M["EC2 기본 지표<br/>CPU, 네트워크, 상태 검사"]
+ 
+  AG -- "로그" --> CWL[("CloudWatch Logs")]
+  AG -- "지표" --> CWM[("CloudWatch Metrics")]
+  BE -- "awslogs 드라이버" --> CWL
+  AI -- "awslogs 드라이버" --> CWL
+  EC2M --> CWM
+ 
+  CWL --> D["Dashboard"]
+  CWM --> D
+  CWL --> A["Alarm"]
+  CWM --> A
+  A --> SNS["SNS"] --> L["Lambda"] --> DC["Discord"]
 ```
 
 | 로그 | Log Group | 보존 |
