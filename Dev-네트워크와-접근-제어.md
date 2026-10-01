@@ -9,17 +9,24 @@ V1은 서울 리전의 VPC 하나, Public Subnet 하나에 App과 Worker를 함�
 ## 네트워크
 
 ```mermaid
-flowchart TB
-  IGW["Internet Gateway"]
+flowchart LR
+  INET["인터넷"] <--> IGW["Internet Gateway"]
+ 
   subgraph VPC["VPC 10.20.0.0/16"]
     subgraph SUB["Public Subnet 10.20.1.0/24 (ap-northeast-2a)"]
-      APP["App EC2<br/>Elastic IP"]
-      WK["Worker EC2<br/>실행 중 Public IPv4"]
+      APP["App EC2<br/>Elastic IP<br/>Inbound 80, 443"]
+      WK["Worker EC2<br/>실행 중 Public IPv4<br/>Inbound 8000 (App SG만)"]
     end
+    RT["Public Route Table"]
+    EP["S3 Gateway Endpoint"]
   end
-  S3EP["S3 Gateway Endpoint"]
-  IGW <--> SUB
-  SUB --> S3EP
+ 
+  S3[("S3")]
+ 
+  APP -- "8000" --> WK
+  SUB --- RT
+  RT -- "0.0.0.0/0" --> IGW
+  RT -- "S3 Prefix List" --> EP --> S3
 ```
 
 | 라우팅 | 대상 |
