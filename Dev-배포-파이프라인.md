@@ -222,12 +222,12 @@ mktemp: failed to create directory via template
 
 ```mermaid
 flowchart TD
-  S["릴리스 적용"] --> C{"App, Worker<br/>health와 digest 정상?"}
+  S["배포 시작"] --> P{"이미지 pull 성공?"}
+  P -- 아니오 --> KEEP["컨테이너 교체 전 종료<br/>기존 운영 유지"]
+  P -- 예 --> R["App, Worker 컨테이너 교체"]
+  R --> C{"health와 digest<br/>모두 정상?"}
   C -- 예 --> OK["현재, 직전 릴리스 기록"]
   C -- 아니오 --> RB["두 서버 모두<br/>직전 성공 릴리스 재적용"]
-  RB --> V{"복구 검증"}
-  V -- 정상 --> END["이전 조합으로 운영 유지"]
-  V -- 실패 --> ALERT["담당자 확인"]
 ```
 
 한 서버만 실패해도 FE, BE, AI 세 이미지를 모두 이전 조합으로 되돌립니다. BE와 AI 사이의 요청 형식이 바뀐 적이 실제로 있어서, 한쪽만 새 버전으로 남는 상태를 가장 피하고 싶었습니다.
