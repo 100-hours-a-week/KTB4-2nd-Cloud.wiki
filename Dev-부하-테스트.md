@@ -118,10 +118,11 @@ k6 결과만 보지 않고 같은 구간의 CloudWatch 로그와 지표를 같�
 ```mermaid
 pie showData
   title 150장 여행 생성 시간 (3회차, 약 838초)
-  "중간 Batch 14회 전송, 저장" : 563
-  "마지막 Batch 전송, 저장" : 28
-  "Worker 시작, 준비" : 78
-  "AI 처리" : 168
+  "중간 Batch 14회" : 563
+  "마지막 Batch: 원본 저장 후 준비 확인 전" : 42
+  "마지막 Batch: Worker 준비 확인" : 36
+  "마지막 Batch: AI 처리" : 168
+  "마지막 Batch: 전송, 저장 등 나머지" : 28
 ```
 
 <br>
